@@ -1,0 +1,71 @@
+---
+import Navbar from "../components/Navbar.astro";
+import Home from "../components/Home.astro";
+import Experience from "../components/Experience.astro";
+import About from "../components/About.astro";
+import Contact from "../components/Contact.astro";
+import MyFooter from "../components/MyFooter.astro";
+
+const currentLocale = Astro.currentLocale ?? "en";
+const {data} = Astro.props;
+---
+
+<html lang={currentLocale}>
+    <head>
+        <script is:inline>
+            // Set the theme before first paint to avoid a flash of the wrong colours.
+            (() => {
+                let theme;
+                try {
+                    theme = localStorage.getItem("theme");
+                } catch (e) {}
+                if (theme !== "light" && theme !== "dark") {
+                    theme = window.matchMedia("(prefers-color-scheme: light)").matches
+                        ? "light"
+                        : "dark";
+                }
+                document.documentElement.dataset.theme = theme;
+            })();
+        </script>
+        <meta charset="utf-8" />
+        <link rel="icon" href="/favicon.ico" sizes="any" />
+        <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+        <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <meta name="generator" content={Astro.generator} />
+        <title>{data.name}</title>
+    </head>
+    <body>
+        <Navbar data={data} />
+        <main>
+            <Home data={data} />
+            <About data={data} />
+            <Experience data={data} />
+            <Contact data={data} />
+        </main>
+        <MyFooter />
+
+        <button type="button" class="to-top" id="to-top" aria-label="Back to top">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M18 15l-6-6-6 6"></path>
+            </svg>
+        </button>
+
+        <script is:inline>
+            (() => {
+                const btn = document.getElementById("to-top");
+                if (!btn) return;
+                const onScroll = () => {
+                    btn.classList.toggle("is-visible", window.scrollY > 400);
+                };
+                window.addEventListener("scroll", onScroll, {passive: true});
+                onScroll();
+                btn.addEventListener("click", () => {
+                    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+                    window.scrollTo({top: 0, behavior: reduce ? "auto" : "smooth"});
+                });
+            })();
+        </script>
+    </body>
+</html>

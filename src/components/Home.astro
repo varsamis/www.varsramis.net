@@ -1,0 +1,14 @@
+---
+import Avatar from "./Avatar.astro";
+
+const {data} = Astro.props;
+---
+
+<section id="home">
+    <div class="home-inner">
+        <Avatar />
+        <h1 class="home-name">{data.name}</h1>
+        <p class="home-role">{data.role}</p>
+        <p class="home-intro">{data.intro}</p>
+    </div>
+</section>
