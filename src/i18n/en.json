@@ -165,11 +165,10 @@
         ]
     },
     "contact": "Contact",
-    "downloadCV": "Download CV",
     "links": {
         "home": "Home",
         "about": "About",
-        "experience": "Exerience",
+        "experience": "Experience",
         "contact": "Contact"
     }
 }

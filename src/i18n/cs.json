@@ -21,7 +21,7 @@
             "Od listopadu 2026 jsem v SUSE Linux přešel na pozici AI Platform Engineer, kde navrhuji a implementuji on-premises AI infrastrukturu. Zaměřuji se na nasazování víceprostředových automatizačních řešení n8n (dev, staging, prod), správu inferenčních instancí vLLM a architekturu systémů potřebných pro interní hostování našich vlastních modelů."
         ],
         "timeline": {
-            "h1": "Timeline",
+            "h1": "Časová osa",
             "details": [
                 {
                     "period": "Listopad 2026 - Současnost",
@@ -165,7 +165,6 @@
         ]
     },
     "contact": "Kontakt",
-    "downloadCV": "Stáhnout životopis",
     "links": {
         "home": "Domu",
         "about": "O mně",
